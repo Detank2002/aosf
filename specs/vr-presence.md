@@ -110,6 +110,18 @@ A server relays a pose only:
 Anything else is dropped silently. It relays the pose unreliable and
 unsequenced: a lost one is replaced by the next a fraction of a second later.
 
+### Poses a server makes
+
+A server may also send poses of its own, for players it moves itself (a
+shopkeeper, a guide: bots of its own fleet), in the same server-to-client
+packet with that player's id. They keep to everything a relayed pose keeps
+to: a real, alive player who is not a spectator, head and hands within
+`max_reach` of that player's eye, no faster than `max_rate` a player, and
+only to clients that took the extension. A client cannot tell such a pose
+from a relayed one and does not need to: it draws the head and hands the
+same way, and falls back to the ordinary animation a second after the
+last. Such a player need not have taken the extension itself.
+
 ### What a client does with one
 
 * It draws the head and hands at their offsets from that player's eye, in
