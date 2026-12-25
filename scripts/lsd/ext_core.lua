@@ -183,7 +183,7 @@ local PACKET_EXT_INFO = 60;
 
 -- The order ExtInfo lists them in: the ones known here first, in this
 -- order, then any other in the order it was added.
-local ORDER = {193, 194, 48, 32, 53, 0x31, 0x32, 0x33, 0x3E, 0x3F, 58, 192};
+local ORDER = {193, 194, 48, 32, 53, 0x31, 0x32, 0x33, 0x3E, 0x3F, 58, 192, 0xC3};
 local rank = {};
 for i, id in ipairs(ORDER) do
 	rank[id] = i;

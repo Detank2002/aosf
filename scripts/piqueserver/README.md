@@ -24,6 +24,7 @@ piqueserver 1.x (tested on 1.4.2) and send the same bytes as the
 | `compact_world_update.py` | 0x3E Compact World Update, in place of World Update | [here](../../specs/compact-world-update.md) |
 | `smoke.py` | 0x3F Smoke: `protocol.smoke(x, y, z, ...)`; `/smoke` | [here](../../specs/smoke.md) |
 | `vr_presence.py` | 58 VR Presence: heads and hands relayed; `/vr` | [here](../../specs/vr-presence.md) |
+| `ngmap.py` | 0xC3 NGMap: the map as an ngmap on a map change, from a `.ngmap` beside the `.vxl` | [here](../../specs/ngmap.md) |
 
 piqueserver itself already offers and handles **Message Types** (193) and
 **Kick Reason** (194), so there is no script for them. **Player Limit** (192)
@@ -45,10 +46,13 @@ is not offered: piqueserver has 32 player slots.
 
 ```sh
 python3 test/test_aosf.py      # from this folder, with piqueserver installed
+python3 test/test_ngmap.py
 ```
 
-runs every script together on a real piqueserver against fake clients, and
-compares their packets byte for byte with the lsd scripts (with `luajit`).
+The first runs every script together on a real piqueserver against fake
+clients, and compares their packets byte for byte with the lsd scripts (with
+`luajit`). The second changes maps under clients that take NGMap and clients
+that do not, and does the same with `ext_ngmap.lua` on a stubbed lsd.
 `vr_presence.py` has its own test in the XRSpades repo
 (`Server/test/test_vr_presence.py`), which checks it against the client's
 own C++ encoder.

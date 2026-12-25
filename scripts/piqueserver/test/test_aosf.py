@@ -40,8 +40,8 @@ import pie_menu  # noqa: E402
 import smoke  # noqa: E402
 
 NAMES = ['teamplay', 'damage_markers', 'player_outfit', 'pie_menu', 'flashlight',
-         'daytime', 'smoke', 'compact_world_update', 'vr_presence']
-ALL = {48, 32, 53, 0x31, 0x32, 0x33, 0x3F, 0x3E, 58}
+         'daytime', 'smoke', 'compact_world_update', 'vr_presence', 'ngmap']
+ALL = {48, 32, 53, 0x31, 0x32, 0x33, 0x3F, 0x3E, 58, 0xC3}
 
 
 class FakeClient:
