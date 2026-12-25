@@ -18,6 +18,7 @@ are specified here, in the same style, until they are.
 | 192 | Player Limit | [protocol](../protocol/extensions/player-limit.md) | ZeroSpades, XRSpades, BetterSpades and its forks | `ext_player_limit` | none (32 slots) |
 | 193 | Message Types | [protocol](../protocol/extensions/message-types.md) | ZeroSpades, XRSpades, BetterSpades and its forks | `ext_chattype` | built in |
 | 194 | Kick Reason | [protocol](../protocol/extensions/kick-reason.md) | ZeroSpades, XRSpades, BetterSpades and its forks | `ext_kickreason` | built in |
+| 195 (`0xC3`) | NGMap | [here](ngmap.md) | none released (offered to ZeroSpades, XRSpades and KyroSpades) | `ext_ngmap` | `ngmap` |
 
 "Clients that take it" is what our servers' logs show clients taking (November
 2026), not a full list.
@@ -26,7 +27,8 @@ The handshake every one of them goes through is
 [Extensions](../protocol/extensions/extension.md) (ExtInfo, packet 60).
 
 Our own ids (`0x3E`, `0x3F`) are past the range ZeroSpades uses (up to
-`0x33`, then `0x35` and `0x36`), as its developers asked.
+`0x33`, then `0x35` and `0x36`), as its developers asked. `0xC3`
+is the next free one after Kick Reason in the packetless range.
 
 These specs are under [CC BY 4.0](LICENSE): free to use, copy and adapt,
 with credit to *AOSF (Ace of Spades Forward), by Detank2002,

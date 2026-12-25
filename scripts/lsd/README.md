@@ -30,6 +30,7 @@ one of them loaded.
 | `ext_smoke.lua` | 0x3F Smoke | [here](../../specs/smoke.md) |
 | `ext_vr.lua` | 58 VR presence | [here](../../specs/vr-presence.md) |
 | `ext_player_limit.lua` | 192 Player Limit | [protocol](../../protocol/extensions/player-limit.md) |
+| `ext_ngmap.lua` | 0xC3 NGMap: the map as an ngmap, from a `.ngmap` beside the `.vxl` | [here](../../specs/ngmap.md) |
 
 The load order of the extensions does not matter for the handshake: ExtInfo
 lists them in a fixed order. The ones that send a joining client something
